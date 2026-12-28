@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="PakMet — Pakistan Weather Intelligence. Multi-model forecasts, live METAR observations, Meteosat-9 satellite imagery, radar maps and upper-air analysis.">
+  <title>PakMet — Pakistan Weather Intelligence</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#050b16;--panel:#0b1728;--panel2:#101f35;--line:rgba(125,211,252,.17);
+      --cyan:#38bdf8;--ice:#c9f1ff;--muted:#91a5bb;--white:#f1f7fc;
+      --green:#34d399;--amber:#fbbf24;--violet:#a78bfa;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:
+      radial-gradient(ellipse at 82% 5%,rgba(14,165,233,.16),transparent 34rem),
+      radial-gradient(ellipse at 5% 34%,rgba(99,102,241,.10),transparent 32rem),var(--bg);
+      color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(5,11,22,.72);backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:850;letter-spacing:.12em}
+    .logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#38bdf8,#2563eb 60%,#312e81);box-shadow:0 8px 30px #0ea5e944}
+    .logo svg{width:25px;height:25px}
+    .navlinks{display:flex;gap:22px;align-items:center;color:var(--muted);font-size:.9rem}
+    .navlinks a{text-decoration:none}.navlinks a:hover{color:var(--ice)}
+    .hero{padding:88px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:#0b1b2d;border-radius:999px;padding:7px 13px;color:var(--ice);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 14px var(--green)}
+    h1{font-size:clamp(3.2rem,7vw,6rem);line-height:.98;letter-spacing:-.065em;margin:23px 0 18px}
+    h1 span{background:linear-gradient(90deg,#e9f8ff,#7dd3fc 48%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{max-width:650px;color:#b3c4d5;font-size:1.12rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:750;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:linear-gradient(110deg,#38bdf8,#2563eb);color:#03101e;border:0}
+    .btn.secondary{background:#0d1b2d;color:var(--ice)}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .hero-card{position:relative;border:1px solid var(--line);border-radius:26px;padding:24px;background:linear-gradient(145deg,rgba(16,31,53,.94),rgba(7,17,31,.94));box-shadow:0 30px 90px #0008;overflow:hidden}
+    .hero-card:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-95px;top:-110px;background:#38bdf822;filter:blur(10px)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+    .status{color:var(--green);border:1px solid #34d39955;padding:5px 9px;border-radius:999px;font-size:.68rem}
+    .weather-icon{font-size:4.5rem;line-height:1;margin:28px 0 12px}
+    .mock-temp{font-size:3.6rem;font-weight:800;letter-spacing:-.06em}
+    .mock-sub{color:var(--muted)}
+    .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:25px}
+    .metric{background:#081525;border:1px solid var(--line);border-radius:13px;padding:12px}
+    .metric small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+    .metric strong{font-size:1.1rem}
+    section{padding:58px 0}
+    .section-head{max-width:700px;margin-bottom:26px}
+    .kicker{color:var(--cyan);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;letter-spacing:-.045em;margin:10px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(13,29,49,.94),rgba(8,18,32,.94));min-height:190px}
+    .feature-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#38bdf81b;color:var(--cyan);font-size:1.35rem;margin-bottom:15px}
+    .feature h3{margin:0 0 7px;font-size:1.08rem}
+    .feature p{margin:0;color:var(--muted);font-size:.91rem}
+    .models{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+    .pill{padding:8px 12px;border:1px solid var(--line);background:#0b1a2c;border-radius:999px;color:#d5e9f8;font-size:.83rem}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .info{border:1px solid var(--line);border-radius:18px;padding:23px;background:#0a1728}
+    .info h3{margin:0 0 10px}.info p,.info li{color:var(--muted);font-size:.92rem}
+    .info ul{padding-left:19px;margin-bottom:0}
+    .note{border-left:3px solid var(--amber);padding:12px 15px;background:#fbbf2410;color:#c8d5e1;border-radius:0 10px 10px 0;font-size:.88rem;margin-top:18px}
+    .cta{padding:32px;border-radius:22px;border:1px solid #38bdf84a;background:linear-gradient(110deg,#0d2941,#111d3c);display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .cta h2{font-size:1.8rem;margin:0 0 7px}.cta p{color:#b6c8d9;margin:0}
+    footer{border-top:1px solid var(--line);padding:26px 0 36px;color:var(--muted);font-size:.85rem}
+    .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:60px}.hero-card{max-width:520px}.grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.navlinks{display:none}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.hero{padding:52px 0 35px;gap:28px}.grid{grid-template-columns:1fr}.feature{min-height:0}.cta{align-items:flex-start;flex-direction:column}.mock-temp{font-size:3rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="PakMet home">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8v3.1M12 18.1v3.1M3.8 12h3.1m10.2 0h3.1M5.9 5.9l2.2 2.2m7.8 7.8 2.2 2.2m0-12.2-2.2 2.2m-7.8 7.8-2.2 2.2" stroke="white" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="4.1" fill="#fff"/></svg></span>
+      PAKMET
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#capabilities">Capabilities</a><a href="#models">Models</a><a href="#data">Data sources</a><a href="#project">Project</a>
+    </nav>
+    <a class="btn secondary" href="https://github.com/ephraimrgg-dotcom/Weather-kaisa-hai-na-isliye-chai-piyo" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Pakistan Weather Intelligence</div>
+      <h1>Understand the<br><span>atmosphere.</span></h1>
+      <p class="lead">PakMet is an Android weather intelligence project built around multi-model forecasts, real aviation weather observations, satellite imagery, radar maps and upper-air diagnostics for Pakistan.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/ephraimrgg-dotcom/Weather-kaisa-hai-na-isliye-chai-piyo" target="_blank" rel="noopener">Explore source code ↗</a>
+        <a class="btn secondary" href="#capabilities">Explore capabilities ↓</a>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Illustrative weather dashboard preview">
+      <div class="card-top"><span>PakMet · Weather console</span><span class="status">● Data-aware design</span></div>
+      <div class="weather-icon" aria-hidden="true">⛅</div>
+      <div class="mock-temp">PKT <span style="color:#7dd3fc">UTC+5</span></div>
+      <div class="mock-sub">Pakistan-focused forecast and observation workspace</div>
+      <div class="metrics">
+        <div class="metric"><small>Forecast systems</small><strong>9-model design</strong></div>
+        <div class="metric"><small>City coverage</small><strong>Pakistan-wide</strong></div>
+        <div class="metric"><small>Satellite</small><strong>Meteosat-9</strong></div>
+        <div class="metric"><small>Analysis</small><strong>Upper-air</strong></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Built for weather analysis</div>
+        <h2>More than a daily forecast.</h2>
+        <p>A dark, telemetry-inspired interface brings several weather-data workflows together in one Android application.</p>
+      </div>
+      <div class="grid">
+        <article class="feature"><div class="feature-icon">🌐</div><h3>Multi-model forecasts</h3><p>Compare independent global NWP guidance, inspect model availability, view consensus ranges and identify forecast outliers.</p></article>
+        <article class="feature"><div class="feature-icon">📍</div><h3>Pakistan locations</h3><p>A curated catalogue of cities and towns across Pakistan, with location search and saved places.</p></article>
+        <article class="feature"><div class="feature-icon">🛰️</div><h3>Meteosat-9 imagery</h3><p>EUMETSAT WMS imagery products with timestamped frames, product selection, zoom and animation controls.</p></article>
+        <article class="feature"><div class="feature-icon">🌧️</div><h3>Radar and map layers</h3><p>RainViewer radar and infrared layers, a dark basemap, station markers and frame playback.</p></article>
+        <article class="feature"><div class="feature-icon">📡</div><h3>Station observations</h3><p>METAR reports from listed Pakistani ICAO airports, with report age and LIVE, STALE or OFFLINE status.</p></article>
+        <article class="feature"><div class="feature-icon">📈</div><h3>Upper-air diagnostics</h3><p>Pressure-level profiles, stability indices, bulk shear, hodograph and temperature/dew-point charts.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Forecast comparison</div>
+        <h2>Nine model slots. Honest availability.</h2>
+        <p>The app is designed to request each model independently, calculate consensus from returned data and show unavailable feeds instead of silently treating missing values as zero.</p>
+      </div>
+      <div class="models" aria-label="Forecast models">
+        <span class="pill">ECMWF IFS</span><span class="pill">ECMWF AIFS</span><span class="pill">NOAA GFS</span>
+        <span class="pill">DWD ICON</span><span class="pill">CMC GEM</span><span class="pill">UKMO Global</span>
+        <span class="pill">JMA GSM</span><span class="pill">Météo-France ARPEGE</span><span class="pill">CMA GRAPES</span>
+      </div>
+      <div class="note">The nine systems are configured in the source code; the number actually available can vary by API support, location, model run and service response. The app reports the live available count.</div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">Data provenance</div>
+        <h2>Know where the data comes from.</h2>
+        <p>PakMet separates model estimates, station observations and satellite/map products rather than presenting them as the same kind of data.</p>
+      </div>
+      <div class="split">
+        <div class="info">
+          <h3>Forecasts and observations</h3>
+          <ul>
+            <li>Open-Meteo forecast and geocoding endpoints for supported global models.</li>
+            <li>AviationWeather.gov METAR endpoint for listed Pakistan ICAO stations.</li>
+            <li>GFS pressure-level fields used for upper-air diagnostics.</li>
+            <li>Local Room cache for previously retrieved weather data.</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>Satellite and mapping</h3>
+          <ul>
+            <li>EUMETSAT EUMETView WMS for Meteosat-9 IODC product layers.</li>
+            <li>RainViewer public weather-map metadata and tile layers.</li>
+            <li>CARTO Dark Matter basemap tiles with OpenStreetMap attribution.</li>
+            <li>Frame timestamps are derived from the source feed.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Specialized fields such as MUCAPE, MLCAPE, PWAT, LFC, 0–3 km SRH, temperature advection, relative vorticity and 500 hPa omega are not currently supplied by the configured open upper-air feed, so the app identifies them as unavailable rather than inventing values.</div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="wrap">
+      <div class="cta">
+        <div><h2>Explore the PakMet project</h2><p>View the Android Studio source, implementation and project updates on GitHub.</p></div>
+        <a class="btn primary" href="https://github.com/ephraimrgg-dotcom/Weather-kaisa-hai-na-isliye-chai-piyo" target="_blank" rel="noopener">Open GitHub repository ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> PakMet · Pakistan Weather Intelligence</span>
+    <span>Android project · Weather data subject to source availability</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
