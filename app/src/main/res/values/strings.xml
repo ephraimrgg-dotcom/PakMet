@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">PakMet</string>
+    <string name="app_tagline">Pakistan Weather Intelligence</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_forecast">Forecast</string>
+    <string name="nav_models">Models</string>
+    <string name="nav_stations">Stations</string>
+    <string name="nav_satellite">Satellite</string>
+    <string name="nav_maps">Maps</string>
+    <string name="nav_analysis">Analysis</string>
+
+    <!-- General Actions -->
+    <string name="action_refresh">Refresh</string>
+    <string name="action_search_city">Search Pakistan cities</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_close">Close</string>
+    <string name="action_fullscreen">Full Screen</string>
+    <string name="action_exit_fullscreen">Exit Full Screen</string>
+    <string name="action_play">Play</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_favorite_add">Save city</string>
+    <string name="action_favorite_remove">Remove saved city</string>
+
+    <!-- Data Provenance -->
+    <string name="badge_live_metar">LIVE METAR</string>
+    <string name="badge_model_estimate">MODEL ESTIMATE</string>
+    <string name="badge_cached">CACHED</string>
+    <string name="badge_stale">STALE</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="badge_outlier">OUTLIER</string>
+    <string name="badge_computed">COMPUTED</string>
+    <string name="badge_unavailable">UNAVAILABLE</string>
+
+    <!-- Section Titles -->
+    <string name="section_consensus">9-Model NWP Consensus</string>
+    <string name="section_today_hourly">Today\'s Hourly Forecast</string>
+    <string name="section_ten_day">10-Day Forecast</string>
+    <string name="section_stations_latest">Latest Live Stations</string>
+    <string name="section_shortcuts">Satellite &amp; Radar</string>
+    <string name="section_provinces">Browse by Province</string>
+    <string name="section_saved_cities">Saved Locations</string>
+    <string name="section_individual_models">Individual NWP Models</string>
+    <string name="section_upper_air">Upper-Air Levels</string>
+    <string name="section_hodograph">Wind Hodograph</string>
+    <string name="section_instability">Convective &amp; Stability</string>
+    <string name="section_shear">Bulk Wind Shear</string>
+
+    <!-- Accessibility -->
+    <string name="cd_refresh_weather">Refresh live weather data</string>
+    <string name="cd_search_location">Open Pakistan city search</string>
+    <string name="cd_weather_icon">Weather condition illustration</string>
+    <string name="cd_satellite_image">Meteosat-9 or infrared satellite imagery</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_layers">Toggle map layers</string>
+    <string name="cd_toggle_favorite">Toggle saved city</string>
+    <string name="cd_station_pin">Weather station marker</string>
+    <string name="cd_play_pause">Play or pause satellite animation</string>
+
+    <!-- Honest Notices -->
+    <string name="station_disclaimer">Live observations from AviationWeather.gov METAR feed (Pakistan ICAO stations). PMD public SYNOP API is not openly accessible; model forecasts are never labeled as observations.</string>
+    <string name="satellite_disclaimer">Georeferenced imagery fetched from EUMETSAT EUMETView WMS (Meteosat-9 IODC) with RainViewer global IR satellite when selected. Timestamps are actual frame times in PKT (UTC+5).</string>
+    <string name="analysis_disclaimer">Direct upper-air &amp; stability values from Open-Meteo GFS/ECMWF feeds. Derived indices (K-Index, Total Totals, LCL, Bulk Shear) are computed from actual pressure-level soundings.</string>
+    <string name="empty_search_results">No matching Pakistan locations found. Try another city or browse by province.</string>
+    <string name="error_no_network">Unable to reach live meteorological servers. Showing cached data where available.</string>
+</resources>

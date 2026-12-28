@@ -1,0 +1,6 @@
+{
+  "name": "PakMet",
+  "description": "Advanced Pakistan weather intelligence featuring 9-model NWP consensus, live METAR station observations, Meteosat-9 IODC satellite imagery, interactive weather maps, and upper-air analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
